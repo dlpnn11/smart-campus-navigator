@@ -57,28 +57,28 @@ public class Main {
 
     private static void cetakHeader(PrologBridge bridge) {
         System.out.println("============================================================");
-        System.out.println("        SMART CAMPUS NAVIGATOR - KELOMPOK 8 (JAVA + PROLOG) ");
+        System.out.println("                  SMART CAMPUS NAVIGATOR                    ");
         System.out.println("============================================================");
         if (bridge.isSwiplAvailable()) {
-            System.out.println("[OK] SWI-Prolog terdeteksi. Mode integrasi otomatis aktif.");
+            System.out.println("[OK] SWI-Prolog aktif.");
         } else {
             System.out.println("[INFO] SWI-Prolog belum ditemukan di PATH.");
-            System.out.println("       Menu cari rute akan menampilkan query Prolog siap pakai.");
+            System.out.println("       Menu cari rute akan menampilkan query siap pakai.");
         }
     }
 
     private static void cetakMenuUtama() {
         System.out.println("\n--- MENU UTAMA ---");
-        System.out.println("1. Kelola Data Ruang (Tambah / Ubah / Hapus / Daftar)");
+        System.out.println("1. Kelola Data Ruang");
         System.out.println("2. Cari & Filter Ruang");
-        System.out.println("3. Cari Rute Antar Lokasi (Penalaran SWI-Prolog)");
-        System.out.println("4. Rekomendasi Ruang Berdasarkan Daftar Fasilitas");
-        System.out.println("5. Lihat Semua Lokasi (Polimorfisme) & Sinkronkan Prolog");
+        System.out.println("3. Cari Rute Antar Lokasi");
+        System.out.println("4. Rekomendasi Ruang Berdasarkan Fasilitas");
+        System.out.println("5. Lihat Semua Lokasi & Sinkronkan Data Peta");
         System.out.println("6. Keluar");
     }
 
     private static void menuKelolaRuang(NavigatorService service, InputValidator input) {
-        System.out.println("\n--- KELOLA DATA RUANG (J1) ---");
+        System.out.println("\n--- KELOLA DATA RUANG ---");
         System.out.println("1. Lihat daftar ruang");
         System.out.println("2. Tambah ruang baru");
         System.out.println("3. Ubah data ruang");
@@ -135,7 +135,7 @@ public class Main {
     }
 
     private static void menuCariFilterRuang(NavigatorService service, InputValidator input) {
-        System.out.println("\n--- CARI & FILTER RUANG (J2) ---");
+        System.out.println("\n--- CARI & FILTER RUANG ---");
         String keyword = input.bacaTeksOpsional("Kata kunci nama/ID (kosongkan jika semua): ");
         String fasilitas = input.bacaTeksOpsional("Filter fasilitas (kosongkan jika semua): ");
         boolean aksesibel = input.bacaYaTidak("Hanya ruang aksesibel kursi roda?");
@@ -150,7 +150,7 @@ public class Main {
     }
 
     private static void menuCariRute(NavigatorService service, InputValidator input) {
-        System.out.println("\n--- CARI RUTE KAMPUS VIA SWI-PROLOG (J3) ---");
+        System.out.println("\n--- CARI RUTE ANTAR LOKASI ---");
         System.out.println("Titik navigasi tersedia: " + service.semuaTitikNavigasi().stream()
                 .map(t -> t.getId() + " (" + t.getNama() + ")")
                 .collect(Collectors.joining(", ")));
@@ -186,7 +186,7 @@ public class Main {
     }
 
     private static void menuRekomendasiRuang(NavigatorService service, InputValidator input) {
-        System.out.println("\n--- REKOMENDASI RUANG MULTI-FASILITAS (J4) ---");
+        System.out.println("\n--- REKOMENDASI RUANG ---");
         String raw = input.bacaTeksTidakKosong("Masukkan fasilitas dibutuhkan (pisahkan koma, mis. proyektor,ac): ");
         Set<String> diminta = parseDaftarFasilitas(raw);
         boolean hanyaAksesibel = input.bacaYaTidak("Hanya ruang aksesibel kursi roda?");
@@ -205,10 +205,10 @@ public class Main {
     }
 
     private static void menuRingkasanDanSinkron(NavigatorService service) {
-        System.out.println("\n--- RINGKASAN SEMUA LOKASI (POLIMORFISME) ---");
+        System.out.println("\n--- DAFTAR SEMUA LOKASI KAMPUS ---");
         service.ambilSemuaDeskripsiLokasi().forEach(d -> System.out.println(" * " + d));
         service.sinkronkanProlog();
-        System.out.println("\n[OK] Fakta pada " + service.getPrologBridge().getKbPath() + " telah disinkronkan.");
+        System.out.println("\n[OK] Data peta pada " + service.getPrologBridge().getKbPath() + " berhasil disinkronkan.");
     }
 
     private static Set<String> parseDaftarFasilitas(String teks) {
