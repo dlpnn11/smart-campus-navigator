@@ -1,0 +1,12 @@
+{
+  "name": "Smart Campus Navigator (Java 17 + SWI-Prolog)",
+  "image": "mcr.microsoft.com/devcontainers/java:17",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y swi-prolog-nox && chmod +x run.sh test.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack"
+      ]
+    }
+  }
+}

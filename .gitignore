@@ -1,0 +1,36 @@
+# Hide all Markdown files EXCEPT README.md (required by M13/M15)
+*.md
+!README.md
+
+# Hide internal AI/agent/editor folders & PRD/planning docs
+.agents/
+.agent/
+.cursor/
+.claude/
+.gemini/
+.vscode/
+.idea/
+AGENTS.md
+GEMINI.md
+SKILL.md
+*PRD*
+prd*
+
+# Secrets & environment files
+.env
+.env.*
+*.pem
+*.key
+*.secret
+
+# Build artifacts, archives, logs, OS files
+out/
+out-test/
+build/
+target/
+*.class
+*.jar
+*.zip
+*.log
+.DS_Store
+Thumbs.db

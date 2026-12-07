@@ -1,0 +1,51 @@
+name: Verify Java and SWI-Prolog
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install SWI-Prolog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y swi-prolog-nox
+
+      - name: Verify repository hygiene (only README.md allowed among .md files)
+        run: |
+          other_md=$(git ls-files '*.md' | grep -v '^README\.md$' || true)
+          if [ -n "$other_md" ]; then
+            echo "Forbidden Markdown files tracked in repo:"
+            echo "$other_md"
+            exit 1
+          fi
+
+      - name: Compile Java 17 main and test sources
+        run: |
+          mkdir -p out-test
+          find src/main/java src/test/java -name "*.java" > sources-test.txt
+          javac --release 17 -encoding UTF-8 -Xlint:all -Werror -d out-test @sources-test.txt
+          rm -f sources-test.txt
+
+      - name: Run Java automated test suite
+        run: java -cp out-test com.campusnav.NavigatorTestRunner
+
+      - name: Run SWI-Prolog query tests
+        run: swipl -q -s prolog/test_queries.pl -g run_tests -t halt
